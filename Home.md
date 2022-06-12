@@ -1,3 +1,28 @@
+# What can nashville.plots do?
+Quickly and easily generate two sided manhattan plots like this!
+
+Plot gwas data vs metaxcan data
+```r
+nashville.plot(data1 = gwas.obj, data2 = meta.obj)
+```
+<img width="838" alt="whole genome" src="https://user-images.githubusercontent.com/22983567/173254034-6188f184-084f-4ec9-8e90-792d24e1367b.png">
+
+
+Single chromosome
+```r
+mygraph <- nashville.plot(data1 = gwas.obj, data2 = meta.obj, chr = 7)
+```
+<img width="838" alt="single chromosome" src="https://user-images.githubusercontent.com/22983567/173254039-d8718dc9-d1dd-4029-82ec-1989ef3b220d.png">
+
+
+
+Plot the region between 0 and 5e6 on chromosome 6 drawing genes as their length and flip which data goes on top.
+```r zoom to region
+nashville.plot(data1 = gwas.obj, data2 = meta.obj, chr = 6, data1_direction = -1, zoom_left = 0, zoom_right = 5e6, draw_genes = TRUE)
+```
+<img width="843" alt="zoom" src="https://user-images.githubusercontent.com/22983567/173254043-2023e667-e1ce-41e5-9819-88195072232b.png">
+
+
 # Nashville Plots Developer's Guide
 
 Nashville Plots is a graphing utility for analysis and exploration of GWAS and TWAS results. This guide is made to help understand how the Nashville Plots object is created and how to interact with it.

@@ -1,12 +1,10 @@
 # Nashville Plots Developer's Guide
 
-***
-
 Nashville Plots is a graphing utility for analysis and exploration of GWAS and TWAS results. This guide is made to help understand how the Nashville Plots object is created and how to interact with it.
 
 ## Functions
 
-### read_gwas_file 
+### read_gwas_file()
 `read_gwas_file` takes gwas results in `plink --assoc` format which is a 4 column tab separated values file with columns CHR, SNP, BP, and P and makes an object for graphing with nashville.plot()
 
 | Argument        | Purpose                                                                                                   |
@@ -15,7 +13,7 @@ Nashville Plots is a graphing utility for analysis and exploration of GWAS and T
 
 
 
-### read_metaXcan_folder 
+### read_metaXcan_folder() 
 `read_metaXcan_folder` takes twas results formatted as MetaXcan output and makes an object for graphing with nashvile.plot()
 
 ```
@@ -30,14 +28,14 @@ ENSG00000150938,CRIM1,-4.19069760413,-0.231471478373,2.78098095601e-05,0.0983344
 | pattern         | character string containing a regular expression. Files in `directory` matching the regex will be read    |
 
 
-### read_config 
+### read_config() 
 The configuration file is a tab separated values file with 3 columns: file name, group name, color. Values will be labeled with the group name in the legend, and plotted with the given color.
 
 | Argument        | Purpose                                                                                                   |
 |-----------------|-----------------------------------------------------------------------------------------------------------|
 | directory       | file path to configuration file                                                                           |
 
-### nashville.plot
+### nashville.plot()
 The `nashville.plot` object is a ggplot2 graph object and should be printed or saved the same way as any such object. For exmaple, to write `myplot` to a file named myplot.tiff in the Tag Image File Format:
 
 ```r

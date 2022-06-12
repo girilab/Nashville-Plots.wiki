@@ -7,13 +7,47 @@ Nashville Plots is a graphing utility for analysis and exploration of GWAS and T
 ## Functions
 
 ### read_gwas_file 
-`read_gwas_file`
-### read_metaXcan_folder 
-### read_config 
-The `nashville.plot` object is a ggplot2 graph object
+`read_gwas_file` takes gwas results in `plink --assoc` format which is a 4 column tab separated values file with columns CHR, SNP, BP, and P and makes an object for graphing with nashville.plot()
 
-| data1           | GWAS or TWAS results imported from read_gwas_file or read_metaXcan_folder                                 |
+| Argument        | Purpose                                                                                                   |
 |-----------------|-----------------------------------------------------------------------------------------------------------|
+| file            | file path to gwas data                                                                                    |
+
+
+
+### read_metaXcan_folder 
+`read_metaXcan_folder` takes twas results formatted as MetaXcan output and makes an object for graphing with nashvile.plot()
+
+```
+gene,gene_name,zscore,effect_size,pvalue,VAR_g,pred_perf_R2,pred_perf_p,pred_perf_q,n_snps_used,n_snps_in_cov,n_snps_in_model
+ENSG00000150938,CRIM1,-4.19069760413,-0.231471478373,2.78098095601e-05,0.0983344808163,0.13320775358,1.97496173512e-30,7.47907447189e-30,37,37,37
+```
+
+| Argument        | Purpose                                                                                                   |
+|-----------------|-----------------------------------------------------------------------------------------------------------|
+| directory       | file path to directory containing MetaXcan results                                                        |
+| map_df          | 37 or 38 depending on the human genome reference build that the data was created with                     |
+| pattern         | character string containing a regular expression. Files in `directory` matching the regex will be read    |
+
+
+### read_config 
+The configuration file is a tab separated values file with 3 columns: file name, group name, color. Values will be labeled with the group name in the legend, and plotted with the given color.
+
+| Argument        | Purpose                                                                                                   |
+|-----------------|-----------------------------------------------------------------------------------------------------------|
+| directory       | file path to configuration file                                                                           |
+
+### nashville.plot
+The `nashville.plot` object is a ggplot2 graph object and should be printed or saved the same way as any such object. For exmaple, to write `myplot` to a file named myplot.tiff in the Tag Image File Format:
+
+```r
+tiff('myplot.tiff')
+myplot
+dev.off()
+```
+| Argument        | Purpose                                                                                                   |
+|-----------------|-----------------------------------------------------------------------------------------------------------|
+| data1           | GWAS or TWAS results imported from read_gwas_file or read_metaXcan_folder                                 |
 | data2           | GWAS or TWAS results imported from read_gwas_file or read_metaXcan_folder. Optional.                      |
 | data1_direction | direction for data1 to be drawn, 1 is up and -1 is down                                                   |
 | map_df          | which human reference genome data1 and data2 were generated with. Currently only 37 and 38 are supported. |
